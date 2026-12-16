@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Tonmoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:30px 20px}
+.contact-box{width:min(100%,560px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(25px,5vw,48px);box-shadow:var(--shadow)}
+.contact-box h1{font:600 clamp(34px,7vw,50px)/1.1 'Space Grotesk';letter-spacing:-2px;margin:12px 0}
+.contact-box>p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:26px}
+.field-label{display:block;font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--muted);margin:18px 0 8px}
+.contact-box input,.contact-box textarea{width:100%;padding:14px 15px;background:var(--bg);border:1px solid var(--line);border-radius:5px;color:var(--text);font:13px 'DM Sans';outline:none;resize:vertical}
+.contact-box input:focus,.contact-box textarea:focus{border-color:var(--accent)}
+.contact-box textarea{min-height:145px}
+.contact-box button{margin-top:20px;border:0;cursor:pointer}
+#formMessage{min-height:22px;margin-top:14px;font-size:12px;color:var(--accent)}
+.back-link{display:inline-block;margin-top:23px;color:var(--muted);font-size:11px}
+@media(max-width:600px){.contact-page{min-height:calc(100svh - 64px)}.contact-box{padding:25px 20px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="index.html">T<span>.</span></a>
+<div class="header-label">GET IN TOUCH</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☼</button>
+</header>
+<main class="contact-page">
+<section class="contact-box">
+<div class="eyebrow"><span class="status-dot"></span> LET'S TALK</div>
+<h1>Contact <span class="accent">Tonmoy.</span></h1>
+<p>Have a question, an idea, or just want to say hello? Write your message below and it will be sent straight to my inbox.</p>
+<form id="contactForm">
+<label class="field-label" for="name">YOUR NAME</label>
+<input id="name" name="name" type="text" maxlength="80" placeholder="Enter your name" autocomplete="name" required>
+<label class="field-label" for="message">YOUR MESSAGE</label>
+<textarea id="message" name="message" maxlength="1000" placeholder="Write your message here..." required></textarea>
+<button class="button button-primary" type="submit">Send Message <span>↗</span></button>
+</form>
+<div id="formMessage" role="status" aria-live="polite"></div>
+<a class="back-link" href="index.html">← Back to portfolio</a>
+</section>
+</main>
+<script>
+// ===== Web3Forms Access Key (crazytonmoy31@gmail.com e ashbe) =====
+const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
+// ==================================================================
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  document.getElementById('themeToggle').textContent =
+    document.body.classList.contains('light') ? '☾' : '☼';
+});
+
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formMessage');
+const sendBtn = form.querySelector('button[type="submit"]');
+
+// Visitor er public IP ber kore (free service). Fail korle "unknown" jabe.
+async function getVisitorIP() {
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 4000);
+    const r = await fetch('https://api.ipify.org?format=json', { signal: ctrl.signal });
+    clearTimeout(t);
+    return (await r.json()).ip || 'unknown';
+  } catch (e) {
+    return 'unknown';
+  }
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !message) {
+    status.textContent = 'Name and message are required.';
+    return;
+  }
+
+  sendBtn.disabled = true;
+  status.textContent = 'Sending...';
+
+  try {
+    const ip = await getVisitorIP();
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'Portfolio message from ' + name,
+        from_name: 'Tonmoy Portfolio',
+        name: name,
+        message: message,
+        ip_address: ip,
+        sent_at: new Date().toString(),
+        browser: navigator.userAgent
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      status.textContent = 'Message sent! Thank you.';
+      form.reset();
+    } else {
+      status.textContent = 'Could not send. Please try again later.';
+    }
+  } catch (err) {
+    status.textContent = 'Network error. Please try again later.';
+  } finally {
+    sendBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
