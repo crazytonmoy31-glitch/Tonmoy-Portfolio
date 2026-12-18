@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="কানাঘুষা — নাহিদুজ্জামান তন্ময়ের লেখা একটি গল্প।">
+<title>কানাঘুষা — TONMOY Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<style>
+.story-collection-card{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:24px;align-items:center;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:760px}
+.story-cover{width:100%;aspect-ratio:390/550;object-fit:cover;border-radius:7px;box-shadow:0 15px 35px rgba(0,0,0,.3)}
+.story-meta,.story-article{font-family:'Noto Sans Bengali','DM Sans',sans-serif}
+.story-meta .story-kicker{font:700 9px 'DM Sans',sans-serif;letter-spacing:1.8px;color:var(--accent)}
+.story-meta h2{font:700 clamp(27px,4vw,38px)/1.25 'Noto Sans Bengali',sans-serif;margin:12px 0}
+.story-meta p{color:var(--muted);font-size:13px;line-height:1.9}
+.story-author{font-size:12px!important;margin-top:16px}
+.story-read-btn{display:inline-flex;margin-top:12px;padding:11px 17px;border-radius:5px;background:var(--accent);color:#111!important;font:700 11px 'DM Sans',sans-serif;letter-spacing:.5px}
+.story-article{max-width:760px;margin:42px auto 0;padding:clamp(22px,5vw,48px);background:var(--panel);border:1px solid var(--line);border-radius:12px;scroll-margin-top:25px}
+.story-article-head{padding-bottom:22px;margin-bottom:25px;border-bottom:1px solid var(--line)}
+.story-article-head .eyebrow{font-family:'DM Sans',sans-serif}
+.story-article-head h2{font:700 clamp(30px,5vw,44px)/1.3 'Noto Sans Bengali',sans-serif;margin:14px 0 6px}
+.story-article-head p{font-size:12px;color:var(--muted)}
+.story-paragraph{font:400 16px/2.05 'Noto Sans Bengali',sans-serif;color:var(--text);margin:0 0 19px;text-align:justify}
+.story-dialogue{padding-left:14px;border-left:2px solid var(--accent);color:var(--text)}
+.story-end-note{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font:600 12px/1.8 'Noto Sans Bengali',sans-serif;color:var(--accent)}
+@media(max-width:600px){
+ .story-collection-card{grid-template-columns: minmax(105px,35%) 1fr;gap:14px;padding:13px}
+ .story-meta h2{font-size:24px}
+ .story-meta p{font-size:11px}
+ .story-article{margin-top:28px;padding:21px 17px}
+ .story-paragraph{font-size:14px;line-height:2;text-align:start}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="index.html#home">T<span>.</span></a>
+<div class="header-label">PERSONAL PORTFOLIO</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☼</button>
+</header>
+<main class="writing-page">
+<div class="writing-heading">
+<div class="eyebrow"><span class="status-dot"></span> TONMOY'S STORY SPACE</div>
+<h1>Stories<span class="accent">.</span></h1>
+<p>আমার নিজের লেখা গল্পের সংগ্রহ। নতুন গল্প এখানে যোগ হতে থাকবে।</p>
+</div>
+
+<section class="story-collection-card" aria-label="কানাঘুষা গল্প">
+<img class="story-cover" src="kanaghusha-cover.svg" alt="কানাঘুষা গল্পের প্রচ্ছদ">
+<div class="story-meta">
+<div class="story-kicker">FEATURED STORY · 01</div>
+<h2>কানাঘুষা</h2>
+<p>একটি অসম্পূর্ণ তথ্য, কিছু অনুমান আর মানুষের মুখে মুখে ছড়িয়ে পড়া কথার গল্প।</p>
+<p class="story-author">লেখক: <strong>নাহিদুজ্জামান তন্ময়</strong></p>
+<a class="story-read-btn" href="#kanaghusha-story">গল্পটি পড়ুন <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<article class="story-article" id="kanaghusha-story">
+<header class="story-article-head">
+<div class="eyebrow"><span class="status-dot"></span> ORIGINAL STORY</div>
+<h2>কানাঘুষা</h2>
+<p>লেখক: নাহিদুজ্জামান তন্ময়</p>
+</header>
+<p class="story-paragraph">মহব্বতনগর গ্রামের ছেলে মন্টু। মধ্যবিত্ত পরিবারের সন্তান। ছোটবেলা থেকেই তার পরিবার তাকে নিয়ে অনেক স্বপ্ন দেখত। পরিবারের আর্থিক অবস্থা খুব একটা সচ্ছল না হলেও বাবা-মা নিজেদের সামর্থ্য অনুযায়ী ছেলের পড়াশোনার পেছনে যথেষ্ট চেষ্টা করেছেন। তাঁদের একটাই আশা ছিল, মন্টু ভালোভাবে পড়াশোনা শেষ করে জীবনে প্রতিষ্ঠিত হবে এবং একদিন পরিবারের মুখ উজ্জ্বল করবে।</p>
+<p class="story-paragraph">পড়াশোনার সুবিধার জন্য মন্টু গ্রামের বাইরে থাকত। সেখানে থেকেই সে নিজের পড়াশোনা চালিয়ে যাচ্ছিল। গ্রামের অনেকেই জানত, মন্টু বাইরে থেকে পড়াশোনা করে। এ নিয়ে কারও কারও আগ্রহও ছিল। তবে গ্রামের মানুষের মধ্যে যেমন ভালোবাসা ও আন্তরিকতা থাকে, তেমনি অন্যের ব্যক্তিগত বিষয় নিয়ে আলোচনা করার প্রবণতাও কম থাকে না।</p>
+<p class="story-paragraph">সম্প্রতি মন্টুর উচ্চ মাধ্যমিক পরীক্ষার ফলাফল প্রকাশিত হয়েছে। ফলাফল তার নিজের প্রত্যাশা অনুযায়ী হয়নি। বিষয়টি নিয়ে মন্টু নিজেও কিছুটা হতাশ ছিল। তবে সে এটাও বুঝত, জীবনে একটি পরীক্ষার ফলাফলই শেষ কথা নয়। সামনে আরও অনেক সুযোগ রয়েছে। নতুন করে চেষ্টা করলে নিশ্চয়ই ভালো কিছু করা সম্ভব।</p>
+<p class="story-paragraph">কিন্তু মহব্বতনগরের মানুষের কাছে এই ফলাফলের খবর পৌঁছানোর আগেই শুরু হয়ে গেল নানা ধরনের আলোচনা।</p>
+<p class="story-paragraph">গ্রামের একজন পরিচিত মুরব্বি ছিলেন ঝন্টু মিয়া। এলাকায় তাঁর বেশ পরিচিতি ছিল। তিনি নিজের মেয়ের ভবিষ্যৎ নিয়ে চিন্তাভাবনা করছিলেন এবং উপযুক্ত পাত্রের খোঁজখবর নিচ্ছিলেন। একপর্যায়ে তাঁর মনে মন্টুর কথা আসে। কারণ মন্টু মধ্যবিত্ত পরিবারের ছেলে হলেও তাদের পরিবার সম্পর্কে তিনি আগে থেকেই কিছুটা জানতেন। ছেলেটি বাইরে থেকে পড়াশোনা করে, পরিবারের অবস্থাও মোটামুটি ভালো—সব মিলিয়ে তিনি মন্টু সম্পর্কে আরও বিস্তারিত জানতে চাইলেন।</p>
+<p class="story-paragraph">একদিন গ্রামের আরেক পরিচিত ব্যক্তি ফটিক চাঁদের সঙ্গে তাঁর দেখা হলো। কথাবার্তার একপর্যায়ে ঝন্টু মিয়া মন্টুর প্রসঙ্গ তুললেন।</p>
+<p class="story-paragraph">তিনি ফটিক চাঁদকে জিজ্ঞাসা করলেন,</p>
+<p class="story-paragraph story-dialogue">—আচ্ছা ফটিক, মন্টু ছেলেটার খবর কী? শুনলাম, বাইরে থেকে পড়াশোনা করত। এবার উচ্চ মাধ্যমিক পরীক্ষার ফলাফল কেমন করেছে? পড়াশোনার অবস্থা কি ভালো?</p>
+<p class="story-paragraph">ফটিক চাঁদ তখন খুব একটা নিশ্চিত ছিলেন না। তিনি মন্টুর ফলাফল সম্পর্কে বিস্তারিত জানতেন না। তারপরও বিষয়টি নিয়ে কথা বলতে গিয়ে বললেন,</p>
+<p class="story-paragraph story-dialogue">—আসলে ভাই, আমিও ঠিক ভালোভাবে জানি না। তবে ওর এক বন্ধুর কাছ থেকে শুনতে হবে। সে হয়তো ভালো বলতে পারবে।</p>
+<p class="story-paragraph">এরপর ফটিক চাঁদ মন্টুর বন্ধু আবুলের সঙ্গে যোগাযোগ করলেন। আবুলের কাছেও মন্টুর ফলাফলের সঠিক তথ্য ছিল না। সে নিজেও বিষয়টি ভালোভাবে জানত না। কিন্তু কথার মধ্যে নিজের ধারণা থেকে প্রকৃত ফলাফলের চেয়ে কিছুটা কম বলে ফেলল।</p>
+<p class="story-paragraph">ব্যস, এখান থেকেই শুরু হলো আসল ঘটনা।</p>
+<p class="story-paragraph">ফটিক চাঁদ আবুলের কাছ থেকে শোনা কথাটুকু নিয়েই ঝন্টু মিয়ার কাছে ফিরে গেলেন। কিন্তু তিনি শুধু ফলাফলের কথা জানিয়েই থেমে থাকলেন না। বরং নিজের মতো করে বিষয়টির ব্যাখ্যা দিতে শুরু করলেন।</p>
+<p class="story-paragraph">তিনি বললেন,</p>
+<p class="story-paragraph story-dialogue">—আর বলবেন না ভাই! ছেলেটা বাইরে গিয়ে একেবারে নষ্ট হয়ে গেছে। গ্রামের মধ্যে থাকলে হয়তো ভালো কিছু করতে পারত। বাইরে পড়াশোনা করতে পাঠিয়ে কী লাভ হলো? এখন দেখেন, পড়াশোনার এই অবস্থা!</p>
+<p class="story-paragraph">কথাগুলো শুনে ঝন্টু মিয়াও কিছুটা অবাক হলেন। তিনি হয়তো আগে মন্টু সম্পর্কে ভালো ধারণা পোষণ করতেন। কিন্তু ফটিক চাঁদের এমন মন্তব্য শোনার পর তাঁর মনেও নানা প্রশ্ন তৈরি হলো।</p>
+<p class="story-paragraph">অথচ মজার বিষয় হলো, এই পুরো আলোচনার মধ্যে কেউ একবারও মন্টুর সঙ্গে সরাসরি কথা বলার প্রয়োজন মনে করলেন না। কেউ জানার চেষ্টা করলেন না, তার পড়াশোনার পেছনে কী পরিস্থিতি ছিল, সে কী ধরনের সমস্যার মধ্য দিয়ে গেছে কিংবা ফলাফল আশানুরূপ না হওয়ার পেছনে আসল কারণ কী।</p>
+<p class="story-paragraph">একটু ভেবে দেখুন, মন্টু কি সত্যিই নষ্ট হয়ে গেছে? সে কি কোনো খারাপ কাজে জড়িয়েছে? তার চরিত্রে কি কোনো পরিবর্তন এসেছে? নাকি শুধু পরীক্ষার ফলাফল প্রত্যাশামতো না হওয়ায় তাকে নিয়ে এমন মন্তব্য করা হচ্ছে?</p>
+<p class="story-paragraph">সবচেয়ে আশ্চর্যের বিষয় হলো, ফটিক চাঁদ নিজেও মন্টুর প্রকৃত ফলাফল জানতেন না। তিনি আবুলের কাছ থেকে শোনা একটি অসম্পূর্ণ তথ্যের ওপর ভিত্তি করে একজন মানুষের জীবন সম্পর্কে এত বড় মন্তব্য করে বসলেন।</p>
+<p class="story-paragraph">এখানে আবুল হয়তো না জেনেই ভুল তথ্য দিয়েছে। কিন্তু ফটিক চাঁদ সেই তথ্য যাচাই না করেই সেটাকে সত্য ধরে নিলেন। এরপর সেই অসম্পূর্ণ তথ্যের সঙ্গে নিজের ব্যক্তিগত মতামত যোগ করে এমনভাবে উপস্থাপন করলেন, যেন তিনি মন্টুর জীবনের সবকিছু খুব ভালোভাবে জানেন।</p>
+<p class="story-paragraph">অথচ মন্টুরও একটা জীবন আছে, তারও কিছু স্বপ্ন আছে, কিছু সীমাবদ্ধতা আছে। সে হয়তো মধ্যবিত্ত পরিবারের সন্তান। পরিবারের প্রত্যাশা পূরণ করতে গিয়ে কখনো সফল হবে, কখনো ব্যর্থ হবে—এটাই তো স্বাভাবিক। বাইরে থেকে পড়াশোনা করলেই কেউ নষ্ট হয়ে যায় না।</p>
+<p class="story-paragraph">কিন্তু আমাদের সমাজে অনেক সময় মানুষের সম্পর্কে কোনো কিছু না জেনেই নানা ধরনের মন্তব্য করা হয়। এখানেই দেখুন, আবুল বিষয়টি আরও বাড়িয়ে বলল, এরপর ফটিক চাঁদ সেটাকেই সত্য মনে করে নিলেন। এভাবেই একজন মানুষের সম্পর্কে ভুল ধারণা তৈরি হতে বেশি সময় লাগে না।</p>
+<div class="story-end-note">— সমাপ্ত —</div>
+</article>
+<a class="writing-back" href="index.html">← Back to home</a>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="bottom-nav-item" href="index.html#home" aria-label="Home">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>HOME</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#skills" aria-label="Skill">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span>SKILL</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#hobby" aria-label="Hobby">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span><span>HOBBY</span>
+  </a>
+  <div class="bottom-nav-dropdown">
+    <button class="bottom-nav-item thoughts-nav-button" type="button" aria-expanded="false" aria-label="Thoughts">
+      <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h7"/></svg></span><span>THOUGHTS</span>
+    </button>
+    <div class="bottom-thoughts-menu"><a href="story.html">✧ &nbsp; STORY</a><a href="poem.html">✎ &nbsp; POEM</a></div>
+  </div>
+  <a class="bottom-nav-item" href="contact.html" aria-label="Contact Me">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>CONTACT ME</span>
+  </a>
+</nav>
+<script>
+document.querySelectorAll('.thoughts-nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const dropdown = button.closest('.bottom-nav-dropdown');
+    const isOpen = dropdown.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  });
+});
+document.addEventListener('click', event => {
+  document.querySelectorAll('.bottom-nav-dropdown.open').forEach(dropdown => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+</body></html>

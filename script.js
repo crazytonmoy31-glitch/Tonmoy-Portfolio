@@ -1,76 +1,45 @@
-// Homepage-only script (landing page has no nav / menu / year / reveal sections)
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
 const themeToggle = document.getElementById('themeToggle');
 
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('light');
-    const isLight = document.body.classList.contains('light');
-    themeToggle.textContent = isLight ? '☾' : '☼';
-    themeToggle.setAttribute(
-      'aria-label',
-      isLight ? 'Switch to dark theme' : 'Switch to light theme'
-    );
+menuToggle.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+});
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
   });
-}
+});
 
-// ===== Left panels: Home / Skill / Hobby + picture sweep (left -> right) =====
-(function () {
-  const panels = document.querySelectorAll('.panel');
-  const items = document.querySelectorAll('.nav-item[data-panel]');
-  const logo = document.querySelector('.logo');
-  const art = document.querySelector('.hero-art');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  themeToggle.textContent = document.body.classList.contains('light') ? '☾' : '☼';
+  themeToggle.setAttribute('aria-label', document.body.classList.contains('light') ? 'Switch to dark theme' : 'Switch to light theme');
+});
 
-  // Picture glides in from the far left to its place on the right
-  function sweep() {
-    if (!art || reduce || !art.animate) return;
-    art.animate(
-      [
-        { transform: 'translateX(-110vw) scale(.92)', opacity: 0 },
-        { opacity: 1, offset: .25 },
-        { transform: 'translateX(0) scale(1)', opacity: 1 }
-      ],
-      { duration: 1000, easing: 'cubic-bezier(.16,.8,.25,1)' }
-    );
-  }
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  function show(name) {
-    if (!document.getElementById('panel-' + name)) name = 'home';
-    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
-    items.forEach(i => {
-      const on = i.dataset.panel === name;
-      i.classList.toggle('active', on);
-      if (on) i.setAttribute('aria-current', 'page'); else i.removeAttribute('aria-current');
-    });
-    const box = document.querySelector('.hero-copy');
-    if (box) box.scrollTop = 0;
-  }
-
-  function go(name) {
-    show(name);
-    sweep();
-    if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const name = a.getAttribute('href').slice(1);
-      if (!name) return;
-      e.preventDefault();
-      go(name);
-    });
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
   });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  // Contact Me: same sweep, then open the contact page
-  document.querySelectorAll('a[href="contact.html"]').forEach(a => {
-    a.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      sweep();
-      setTimeout(() => { window.location.href = a.href; }, reduce ? 0 : 750);
-    });
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+    }
   });
-
-  window.addEventListener('popstate', () => { show(location.hash.replace('#', '') || 'home'); sweep(); });
-  show(location.hash.replace('#', '') || 'home');
-})();
+}, { rootMargin: '-35% 0px -55% 0px' });
+sections.forEach(section => sectionObserver.observe(section));

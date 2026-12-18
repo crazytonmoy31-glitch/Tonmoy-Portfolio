@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poems — TONMOY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="index.html#home">T<span>.</span></a>
+<div class="header-label">PERSONAL PORTFOLIO</div>
+<button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☼</button>
+</header>
+<main class="writing-page">
+<div class="writing-heading">
+<div class="eyebrow"><span class="status-dot"></span> TONMOY'S POETRY SPACE</div>
+<h1>Poems<span class="accent">.</span></h1>
+<p>Words, feelings, and little pieces of imagination. My original poems will live here.</p>
+</div>
+<section class="writing-grid" aria-label="Poems collection">
+<!-- FUTURE WRITING: Duplicate one writing-card for every new poem. -->
+<div class="writing-empty">
+<strong>My Poems collection is growing.</strong><br>
+My own writing will appear here soon. This page is ready for me to add as many pieces as I want.
+</div>
+<!-- Add your own writing cards above this comment. -->
+</section>
+<a class="writing-back" href="index.html">← Back to home</a>
+</main>
+<script>
+document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const menu = toggle.closest('.nav-dropdown');
+    const opened = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(opened));
+  });
+});
+</script>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="bottom-nav-item" href="index.html#home" aria-label="Home">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+    <span>HOME</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#skills" aria-label="Skill">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+    <span>SKILL</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#hobby" aria-label="Hobby">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>
+    <span>HOBBY</span>
+  </a>
+  <div class="bottom-nav-dropdown">
+    <button class="bottom-nav-item thoughts-nav-button" type="button" aria-expanded="false" aria-label="Thoughts">
+      <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h7"/></svg></span>
+      <span>THOUGHTS</span>
+    </button>
+    <div class="bottom-thoughts-menu">
+      <a href="story.html">✧ &nbsp; STORY</a>
+      <a href="poem.html">✎ &nbsp; POEM</a>
+    </div>
+  </div>
+  <a class="bottom-nav-item" href="contact.html" aria-label="Contact Me">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+    <span>CONTACT ME</span>
+  </a>
+</nav>
+
+<script>
+document.querySelectorAll('.thoughts-nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const dropdown = button.closest('.bottom-nav-dropdown');
+    const isOpen = dropdown.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  });
+});
+document.addEventListener('click', event => {
+  document.querySelectorAll('.bottom-nav-dropdown.open').forEach(dropdown => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+
+</body></html>

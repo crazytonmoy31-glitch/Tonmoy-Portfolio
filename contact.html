@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Tonmoy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,15 +24,15 @@
 </head>
 <body>
 <header class="site-header">
-<a class="logo" href="index.html">T<span>.</span></a>
-<div class="header-label">GET IN TOUCH</div>
+<a class="logo" href="index.html#home">T<span>.</span></a>
+<div class="header-label">PERSONAL PORTFOLIO</div>
 <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☼</button>
 </header>
 <main class="contact-page">
 <section class="contact-box">
 <div class="eyebrow"><span class="status-dot"></span> LET'S TALK</div>
 <h1>Contact <span class="accent">Tonmoy.</span></h1>
-<p>Have a question, an idea, or just want to say hello? Write your message below and it will be sent straight to my inbox.</p>
+<p>Have a question, an idea, or just want to say hello? Send me a message. I'll receive it in my email inbox.</p>
 <form id="contactForm">
 <label class="field-label" for="name">YOUR NAME</label>
 <input id="name" name="name" type="text" maxlength="80" placeholder="Enter your name" autocomplete="name" required>
@@ -46,76 +45,83 @@
 </section>
 </main>
 <script>
-// ===== Web3Forms Access Key (crazytonmoy31@gmail.com e ashbe) =====
-const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
-// ==================================================================
-
 document.getElementById('themeToggle').addEventListener('click', () => {
   document.body.classList.toggle('light');
-  document.getElementById('themeToggle').textContent =
-    document.body.classList.contains('light') ? '☾' : '☼';
+  document.getElementById('themeToggle').textContent = document.body.classList.contains('light') ? '☾' : '☼';
 });
-
+document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const menu = toggle.closest('.nav-dropdown');
+    const opened = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(opened));
+  });
+});
 const form = document.getElementById('contactForm');
 const status = document.getElementById('formMessage');
-const sendBtn = form.querySelector('button[type="submit"]');
-
-// Visitor er public IP ber kore (free service). Fail korle "unknown" jabe.
-async function getVisitorIP() {
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 4000);
-    const r = await fetch('https://api.ipify.org?format=json', { signal: ctrl.signal });
-    clearTimeout(t);
-    return (await r.json()).ip || 'unknown';
-  } catch (e) {
-    return 'unknown';
-  }
-}
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-
-  const name = document.getElementById('name').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  if (!name || !message) {
-    status.textContent = 'Name and message are required.';
-    return;
-  }
-
-  sendBtn.disabled = true;
-  status.textContent = 'Sending...';
-
+  const button = form.querySelector('button');
+  button.disabled = true; button.textContent = 'Sending...'; status.textContent = '';
   try {
-    const ip = await getVisitorIP();
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: 'Portfolio message from ' + name,
-        from_name: 'Tonmoy Portfolio',
-        name: name,
-        message: message,
-        ip_address: ip,
-        sent_at: new Date().toString(),
-        browser: navigator.userAgent
-      })
+    const response = await fetch('/contact', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({name: document.getElementById('name').value, message: document.getElementById('message').value})
     });
-    const data = await res.json();
-    if (data.success) {
-      status.textContent = 'Message sent! Thank you.';
-      form.reset();
-    } else {
-      status.textContent = 'Could not send. Please try again later.';
-    }
-  } catch (err) {
-    status.textContent = 'Network error. Please try again later.';
+    const result = await response.json();
+    status.textContent = result.msg || 'Something went wrong.';
+    if (response.ok && result.success) form.reset();
+  } catch (error) {
+    status.textContent = 'Could not connect to the server. Please try again later.';
   } finally {
-    sendBtn.disabled = false;
+    button.disabled = false; button.innerHTML = 'Send Message <span>↗</span>';
   }
 });
 </script>
-</body>
-</html>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="bottom-nav-item" href="index.html#home" aria-label="Home">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+    <span>HOME</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#skills" aria-label="Skill">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+    <span>SKILL</span>
+  </a>
+  <a class="bottom-nav-item" href="index.html#hobby" aria-label="Hobby">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>
+    <span>HOBBY</span>
+  </a>
+  <div class="bottom-nav-dropdown">
+    <button class="bottom-nav-item thoughts-nav-button" type="button" aria-expanded="false" aria-label="Thoughts">
+      <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h7"/></svg></span>
+      <span>THOUGHTS</span>
+    </button>
+    <div class="bottom-thoughts-menu">
+      <a href="story.html">✧ &nbsp; STORY</a>
+      <a href="poem.html">✎ &nbsp; POEM</a>
+    </div>
+  </div>
+  <a class="bottom-nav-item" href="contact.html" aria-label="Contact Me">
+    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+    <span>CONTACT ME</span>
+  </a>
+</nav>
+
+<script>
+document.querySelectorAll('.thoughts-nav-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const dropdown = button.closest('.bottom-nav-dropdown');
+    const isOpen = dropdown.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  });
+});
+document.addEventListener('click', event => {
+  document.querySelectorAll('.bottom-nav-dropdown.open').forEach(dropdown => {
+    if (!dropdown.contains(event.target)) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+
+</body></html>
