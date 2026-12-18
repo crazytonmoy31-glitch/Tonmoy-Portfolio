@@ -3,34 +3,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tonmoy — Student portfolio">
+  <meta name="description" content="Tonmoy — a personal portfolio, creative space, and learning journey.">
+  <meta name="theme-color" content="#0b0d12">
   <title>TONMOY — Personal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
 <body class="landing-only">
-  <div class="page-glow glow-one"></div>
-  <div class="page-glow glow-two"></div>
+  <div class="page-glow glow-one" aria-hidden="true"></div>
+  <div class="page-glow glow-two" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="logo" href="index.html#home" aria-label="Tonmoy home">T<span>.</span></a>
-    <div class="header-label">PERSONAL PORTFOLIO</div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">☼</button>
+    <a class="logo" href="#home" aria-label="Tonmoy home">T<span>.</span></a>
+    <div class="header-label">PERSONAL PORTFOLIO <span class="header-live"><i></i> DIGITAL SPACE</span></div>
+    <div class="header-actions">
+      <label class="global-language-label" for="globalLanguage">Language</label><select id="globalLanguage" class="global-language" aria-label="Choose interface language"><option value="bn">বাংলা</option><option value="en">English</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ps">پښتو</option><option value="mr">मराठी</option></select>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Open theme options" aria-expanded="false">
+        <span aria-hidden="true">◐</span><span class="theme-toggle-label">Theme Options</span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero section" id="home">
+  <main id="mainContent">
+    <section class="hero section" id="home" aria-labelledby="home-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & OPPORTUNITIES</div>
         <p class="hello">Hello, I'm</p>
-        <h1>TONMOY<span class="accent">.</span></h1>
+        <h1 id="home-title">TONMOY<span class="accent">.</span></h1>
         <h2>Student <span class="muted">·</span> Curious Mind <span class="muted">·</span> Future Creator</h2>
-        <p class="hero-description">Learning every day, exploring technology, and turning ideas into meaningful work.</p>
+        <p class="hero-description">Learning every day, exploring technology, and turning ideas into meaningful work. This is my evolving digital universe.</p>
+        <div class="hero-tags"><span>✦ Curious by nature</span><span>⌘ Tech explorer</span><span>✎ Creative thinker</span></div>
+        <div class="hero-actions">
+          <a class="button button-primary contact-cta" href="#contact">Explore my world <span>↘</span></a>
+          <a class="button button-ghost" href="contact.html">Contact me <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="portrait-card">
+          <div class="portrait-top"><span>TONMOY / PROFILE</span><span>01 — 15</span></div>
+          <div class="portrait-image-wrap"><img class="profile-image" src="tonmoy-profile.webp" alt="Tonmoy's profile image"></div>
+          <div class="portrait-bottom"><strong>TONMOY</strong><span>STUDENT • DREAMER • DOER</span></div>
+        </div>
+        <div class="floating-note note-top">✦ Keep learning</div>
+        <div class="floating-note note-bottom"><span class="mini-dot"></span> Building my future</div>
+        <div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✧</div>
+      </div>
+      <a class="scroll-cue" href="#app-directory"><span></span> SCROLL TO EXPLORE MORE</a>
+    </section>
 
-        <div class="social-row" aria-label="Social media links">
+    <section class="app-directory" id="app-directory" aria-labelledby="app-directory-title">
+      <div class="directory-intro"><span class="section-index">NAVIGATE MY DIGITAL SPACE</span><h2 id="app-directory-title">Explore <span class="accent">More.</span></h2><p>Choose a destination to explore the different parts of my portfolio.</p></div>
+        <section class="app-launcher" aria-label="Explore all portfolio sections">
+          <div class="launcher-heading"><span class="launcher-kicker">PERSONAL DASHBOARD</span><span class="launcher-count">18 SECTIONS</span></div>
+          <div class="app-grid" id="appGrid">
+            <a class="app-tile" href="#home"><span class="app-icon">⌂</span><span class="app-name">Home</span></a>
+            <a class="app-tile" href="gallery.html"><span class="app-icon">▦</span><span class="app-name">Gallery</span></a>
+            <a class="app-tile" href="#about"><span class="app-icon">◉</span><span class="app-name">About</span></a>
+            <a class="app-tile" href="#skills"><span class="app-icon">✧</span><span class="app-name">Skills</span></a>
+            <a class="app-tile" href="#projects"><span class="app-icon">▣</span><span class="app-name">Projects</span></a>
+            <a class="app-tile" href="#about" aria-label="Explore portfolio sections"><span class="app-icon">⌕</span><span class="app-name">Explore</span></a>
+            <a class="app-tile" href="#hobbies"><span class="app-icon">✿</span><span class="app-name">Hobbies</span></a>
+            <a class="app-tile" href="#thoughts"><span class="app-icon">✎</span><span class="app-name">Thoughts</span></a>
+            <a class="app-tile" href="#games"><span class="app-icon">🎮</span><span class="app-name">Games</span></a>
+            <a class="app-tile" href="#journey"><span class="app-icon">⌁</span><span class="app-name">Learning Journey</span></a>
+            <a class="app-tile" href="#goals"><span class="app-icon">◎</span><span class="app-name">Goals &amp; Vision</span></a>
+            <a class="app-tile" href="#creations"><span class="app-icon">✦</span><span class="app-name">My Creations</span></a>
+            <a class="app-tile" href="#techlab"><span class="app-icon">⌘</span><span class="app-name">Tech Lab</span></a>
+            <a class="app-tile" href="#gallery"><span class="app-icon">◇</span><span class="app-name">3D Gallery</span></a>
+            <a class="app-tile" href="#setup"><span class="app-icon">▤</span><span class="app-name">My Setup</span></a>
+            <a class="app-tile" href="#favorites"><span class="app-icon">♡</span><span class="app-name">Favorites</span></a>
+            <a class="app-tile" href="#achievements"><span class="app-icon">♜</span><span class="app-name">Achievements</span></a>
+            <a class="app-tile" href="#contact"><span class="app-icon">↗</span><span class="app-name">Contact Me</span></a>
+          </div>
+        </section>
+
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="section-heading"><span class="section-index">01 / INTRODUCTION</span><h2>A little <span class="accent">about me.</span></h2><p>A quick introduction to the person behind this digital space.</p></div>
+      <div class="about-grid">
+        <article class="glass-card about-main"><span class="card-kicker">WHO I AM</span><h3>Curiosity is my starting point.</h3><p>I'm Tonmoy — a student, learner, and aspiring creator. I enjoy discovering how things work, experimenting with ideas, and building skills one step at a time.</p><p>This portfolio is my personal space to document interests, experiments, goals, and the things I create along the way.</p></article>
+        <article class="glass-card about-stat"><span class="stat-symbol">✦</span><strong>01</strong><span>One step at a time</span></article>
+        <article class="glass-card about-stat"><span class="stat-symbol">⌘</span><strong>∞</strong><span>Things left to learn</span></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="section-heading"><span class="section-index">02 / CAPABILITIES</span><h2>Skills & <span class="accent">interests.</span></h2><p>A living snapshot of what I'm learning and practicing. Update the levels as your skills grow.</p></div>
+      <div class="card-grid three">
+        <article class="glass-card skill-card"><div class="card-icon">⌘</div><h3>Technology</h3><p>Exploring digital tools, computers, software, and how technology shapes everyday life.</p><div class="skill-track"><span style="width:48%"></span></div><small>Learning in progress</small></article>
+        <article class="glass-card skill-card"><div class="card-icon">⌁</div><h3>Creative Thinking</h3><p>Turning observations and imagination into fresh ideas, concepts, and visual directions.</p><div class="skill-track"><span style="width:55%"></span></div><small>Practicing regularly</small></article>
+        <article class="glass-card skill-card"><div class="card-icon">⌘</div><h3>Web Exploration</h3><p>Learning the foundations of websites, interfaces, structure, and interactive experiences.</p><div class="skill-track"><span style="width:35%"></span></div><small>Building foundations</small></article>
+      </div>
+      <p class="editable-note">Personalize this section: replace descriptions and progress widths with your real skills and current levels.</p>
+    </section>
+
+    <section class="content-section" id="hobbies">
+      <div class="section-heading"><span class="section-index">03 / OUTSIDE THE ROUTINE</span><h2>Things I <span class="accent">enjoy.</span></h2><p>Interests that keep my curiosity and creativity active.</p></div>
+      <div class="card-grid four">
+        <article class="glass-card hobby-card"><span>🎧</span><h3>Music</h3><p>Discovering sounds, moods, and inspiration.</p></article>
+        <article class="glass-card hobby-card"><span>🎨</span><h3>Creativity</h3><p>Exploring visuals, concepts, and design ideas.</p></article>
+        <article class="glass-card hobby-card"><span>💻</span><h3>Technology</h3><p>Learning about devices, apps, and digital worlds.</p></article>
+        <article class="glass-card hobby-card"><span>📖</span><h3>Stories</h3><p>Enjoying imagination, words, and storytelling.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="thoughts">
+      <div class="section-heading"><span class="section-index">04 / WORDS & IDEAS</span><h2>Thoughts <span class="accent">corner.</span></h2><p>A place for writing, reflection, stories, and poems.</p></div>
+      <div class="card-grid two">
+        <a class="glass-card feature-card" href="story.html"><span class="feature-icon">✧</span><span class="card-kicker">STORY SPACE</span><h3>Stories</h3><p>Original fictional worlds, small narratives, and ideas waiting to be written.</p><span class="text-link">Open stories ↗</span></a>
+        <a class="glass-card feature-card" href="poem.html"><span class="feature-icon">❋</span><span class="card-kicker">POETRY SPACE</span><h3>Poems</h3><p>Words, feelings, and little pieces of imagination collected in one place.</p><span class="text-link">Read poems ↗</span></a>
+      </div>
+    </section>
+
+    <section class="content-section games-section" id="games">
+      <div class="section-heading"><span class="section-index">05 / PLAY & EXPLORE</span><h2>Games <span class="accent">arcade.</span></h2><p>Choose a game and play it right here inside the portfolio.</p></div>
+      <div class="game-picker" role="group" aria-label="Choose a game">
+        <button class="game-choice active" type="button" data-game="snake" aria-pressed="true"><span class="game-choice-icon">🐍</span><span><strong>Snake Arcade</strong><small>Classic snake + flags</small></span></button>
+        <button class="game-choice" type="button" data-game="ludo" aria-pressed="false"><span class="game-choice-icon">🎲</span><span><strong>Ludo</strong><small>Roll the dice</small></span></button>
+        <button class="game-choice" type="button" data-game="racing" aria-pressed="false"><span class="game-choice-icon">🏎️</span><span><strong>Mini Racing</strong><small>Dodge the traffic</small></span></button>
+        <button class="game-choice" type="button" data-game="number-master" aria-pressed="false"><span class="game-choice-icon">🔢</span><span><strong>Number Master</strong><small>Merge the numbers</small></span></button>
+        <button class="game-choice" type="button" data-game="chess" aria-pressed="false"><span class="game-choice-icon">♟️</span><span><strong>Smart Chess</strong><small>Play chess</small></span></button>
+        <button class="game-choice" type="button" data-game="uno" aria-pressed="false"><span class="game-choice-icon">🃏</span><span><strong>UNO</strong><small>Match your cards</small></span></button>
+      </div>
+      <div class="games-frame-shell">
+        <div class="games-frame-heading"><span class="games-live-dot"></span><span id="activeGameLabel">Now playing: Snake Arcade</span></div>
+        <iframe id="snakeArcadeFrame" src="games/snake-arcade/index.html" title="TONMOY Snake Arcade game" loading="lazy" allow="gamepad" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="section-heading"><span class="section-index">06 / SELECTED WORK</span><h2>Projects & <span class="accent">experiments.</span></h2><p>A showcase ready for finished work, prototypes, and experiments.</p></div>
+      <div class="card-grid three">
+        <article class="glass-card project-card"><div class="project-top"><span>PROJECT / 001</span><span class="project-status">IN PROGRESS</span></div><div class="project-art art-web">{"</>"}</div><h3>Personal Portfolio</h3><p>This evolving website — a home for my profile, interests, and future work.</p><span class="tag-row"><i>HTML</i><i>CSS</i><i>JavaScript</i></span></article>
+        <article class="glass-card project-card"><div class="project-top"><span>PROJECT / 002</span><span class="project-status">IDEA</span></div><div class="project-art art-idea">✦</div><h3>Creative Experiments</h3><p>A collection of small concepts and interface experiments to build practical experience.</p><span class="tag-row"><i>Design</i><i>Learning</i></span></article>
+        <article class="glass-card project-card"><div class="project-top"><span>PROJECT / 003</span><span class="project-status">PLANNED</span></div><div class="project-art art-lab">⌘</div><h3>Future Builds</h3><p>Space reserved for future apps, websites, tools, and collaborative projects.</p><span class="tag-row"><i>Future</i><i>Prototype</i></span></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="journey">
+      <div class="section-heading"><span class="section-index">07 / PROGRESS LOG</span><h2>Learning <span class="accent">journey.</span></h2><p>Growth is a process. This timeline is ready for milestones as they happen.</p></div>
+      <div class="timeline">
+        <article class="timeline-item"><span class="timeline-dot"></span><div class="glass-card"><span class="card-kicker">CURRENT CHAPTER</span><h3>Exploring & building foundations</h3><p>Learning new concepts, experimenting with web technologies, and developing a consistent creative practice.</p></div></article>
+        <article class="timeline-item"><span class="timeline-dot"></span><div class="glass-card"><span class="card-kicker">NEXT CHAPTER</span><h3>Practice through projects</h3><p>Turn learning into small, complete projects; document what worked and what can improve.</p></div></article>
+        <article class="timeline-item"><span class="timeline-dot"></span><div class="glass-card"><span class="card-kicker">FUTURE CHAPTER</span><h3>Build and share bigger ideas</h3><p>Keep expanding skills, collaborating, and creating useful digital experiences.</p></div></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="goals">
+      <div class="section-heading"><span class="section-index">08 / DIRECTION</span><h2>Goals & <span class="accent">ambitions.</span></h2><p>Intentions to turn into measurable action. Edit these goals as priorities change.</p></div>
+      <div class="goal-list">
+        <article class="glass-card goal-item"><span class="goal-number">01</span><div><h3>Learn consistently</h3><p>Build a realistic learning routine and keep a record of progress.</p></div><span class="goal-state">ONGOING</span></article>
+        <article class="glass-card goal-item"><span class="goal-number">02</span><div><h3>Create real projects</h3><p>Apply new knowledge by completing useful, shareable work.</p></div><span class="goal-state">IN PROGRESS</span></article>
+        <article class="glass-card goal-item"><span class="goal-number">03</span><div><h3>Grow a creative portfolio</h3><p>Document projects, experiments, and achievements in one place.</p></div><span class="goal-state">PLANNED</span></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="creations">
+      <div class="section-heading"><span class="section-index">09 / PERSONAL OUTPUT</span><h2>My <span class="accent">creations.</span></h2><p>Artwork, writing, designs, concepts, and other things made with curiosity.</p></div>
+      <div class="creation-grid">
+        <article class="creation-tile creation-one"><span>CREATION 01</span><strong>Visual ideas</strong><small>Add your artwork or design image</small></article>
+        <article class="creation-tile creation-two"><span>CREATION 02</span><strong>Words & writing</strong><small>Link a story, poem, or note</small></article>
+        <article class="creation-tile creation-three"><span>CREATION 03</span><strong>Digital concepts</strong><small>Showcase a UI or prototype</small></article>
+      </div>
+      <p class="editable-note">Image placeholders are intentional. Add your own work in the assets folder and update the creation tiles in index.html.</p>
+    </section>
+
+    <section class="content-section" id="techlab">
+      <div class="section-heading"><span class="section-index">10 / EXPERIMENT ZONE</span><h2>Tech <span class="accent">lab.</span></h2><p>A small interactive space for experiments and future technical demos.</p></div>
+      <div class="lab-layout">
+        <article class="glass-card lab-console"><div class="console-head"><span><i></i> TONMOY-LAB / CONSOLE</span><span>READY</span></div><div class="console-body"><p><span class="console-prompt">visitor@tonmoy:~$</span> system.status()</p><p class="console-output">Portfolio interface: <b>ONLINE</b></p><p><span class="console-prompt">visitor@tonmoy:~$</span> explore --mode=curiosity</p><p class="console-output">New ideas detected. Keep experimenting.</p><p class="console-cursor">_</p></div></article>
+        <article class="glass-card lab-note"><span class="card-kicker">LAB NOTE / 001</span><h3>Ideas become better through experiments.</h3><p>This panel can grow into live demos, calculators, visualizers, API experiments, or small browser-based tools.</p><a class="text-link" href="README.txt">Read project setup ↗</a></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="gallery">
+      <div class="section-heading"><span class="section-index">11 / SPATIAL SHOWCASE</span><h2>3D <span class="accent">gallery.</span></h2><p>CSS perspective gallery cards with depth on hover. Replace the abstract panels with your own 3D renders or images.</p></div>
+      <div class="gallery-grid">
+        <article class="gallery-card"><div class="gallery-object object-orb"><span></span></div><div><small>SPACE / 01</small><h3>Orbit study</h3></div></article>
+        <article class="gallery-card"><div class="gallery-object object-cube"><span></span></div><div><small>FORM / 02</small><h3>Geometry study</h3></div></article>
+        <article class="gallery-card"><div class="gallery-object object-ring"><span></span></div><div><small>LIGHT / 03</small><h3>Neon study</h3></div></article>
+        <article class="gallery-card hologram-card">
+          <div class="gallery-object hologram-object" aria-label="Animated cyan hologram projection">
+            <div class="holo-grid" aria-hidden="true"></div>
+            <div class="holo-projection">
+              <img src="assets/gallery/hologram-reference.jpg" alt="Abstract subject rendered as a cyan hologram" loading="lazy">
+              <span class="holo-scan" aria-hidden="true"></span>
+              <span class="holo-glitch holo-glitch-one" aria-hidden="true"></span>
+              <span class="holo-glitch holo-glitch-two" aria-hidden="true"></span>
+            </div>
+            <div class="holo-particles" aria-hidden="true"></div>
+            <span class="holo-status"><i></i> PROJECTION ONLINE</span>
+            <span class="holo-coordinate">H-07 / ACTIVE</span>
+          </div>
+          <div><small>PROJECTION / 04</small><h3>Hologram study</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="setup">
+      <div class="section-heading"><span class="section-index">12 / MY WORKSPACE</span><h2>My <span class="accent">setup.</span></h2><p>A place to document the devices, tools, and workspace that support my learning.</p></div>
+      <div class="setup-grid">
+        <article class="glass-card setup-feature"><div class="setup-monitor"><div class="monitor-screen"><span>TONMOY<span class="accent">_</span></span><small>CREATIVE WORKSPACE</small></div><div class="monitor-stand"></div></div><h3>My digital workspace</h3><p>Replace this illustration with a photo of your actual desk or computer setup when ready.</p></article>
+        <article class="glass-card setup-list"><span class="card-kicker">WORKSPACE INVENTORY</span><div><b>01</b><span>Computer / Laptop</span><em>Add your model</em></div><div><b>02</b><span>Display & accessories</span><em>Add your devices</em></div><div><b>03</b><span>Apps & tools</span><em>Add your favorites</em></div></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="favorites">
+      <div class="section-heading"><span class="section-index">13 / PERSONAL PICKS</span><h2>My <span class="accent">favorites.</span></h2><p>A rotating collection of things, media, tools, and inspirations I enjoy.</p></div>
+      <div class="card-grid four">
+        <article class="glass-card favorite-card"><span>♫</span><small>LISTEN</small><h3>Music</h3><p>Add favorite artists, songs, or playlists.</p></article>
+        <article class="glass-card favorite-card"><span>▣</span><small>WATCH</small><h3>Movies & series</h3><p>Add films, shows, or animation you love.</p></article>
+        <article class="glass-card favorite-card"><span>✧</span><small>EXPLORE</small><h3>Websites & apps</h3><p>Share useful tools and digital inspiration.</p></article>
+        <article class="glass-card favorite-card"><span>⌘</span><small>INSPIRED BY</small><h3>Creators</h3><p>Highlight people whose work motivates you.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="achievements">
+      <div class="section-heading"><span class="section-index">14 / MILESTONES</span><h2>Achievements & <span class="accent">milestones.</span></h2><p>Celebrate completed courses, personal records, certificates, and meaningful progress.</p></div>
+      <div class="achievement-board">
+        <article class="glass-card achievement-card"><span class="achievement-medal">✦</span><div><small>MILESTONE / 001</small><h3>Portfolio launched</h3><p>Created a personal digital space to share my journey.</p></div><span class="achievement-label">PERSONAL</span></article>
+        <article class="glass-card achievement-card"><span class="achievement-medal">⌘</span><div><small>MILESTONE / 002</small><h3>Keep learning</h3><p>Every new skill and completed project can be recorded here.</p></div><span class="achievement-label">ONGOING</span></article>
+      </div>
+    </section>
+
+    <section class="content-section contact-section" id="contact">
+      <div class="section-heading"><span class="section-index">15 / GET IN TOUCH</span><h2>Let's make something <span class="accent">meaningful.</span></h2><p>Have an idea, question, or just want to say hello? I'd be happy to hear from you.</p></div>
+      <div class="contact-strip glass-card"><div><span class="card-kicker">CONTACT TONMOY</span><h3>Start a conversation.</h3><p>Send a message through the contact form.</p>        <div class="social-row" aria-label="Social media links">
           <a class="social-icon" href="https://www.facebook.com/share/1Ch5kt9f4f/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg>
           </a>
@@ -41,93 +244,13 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 3h-3.2v11.2a3.1 3.1 0 1 1-2.7-3.1V7.8a6.3 6.3 0 1 0 5.9 6.3V8.4a8.1 8.1 0 0 0 4.1 1.1V6.3c-2.2-.1-3.8-1.4-4.1-3.3z"/></svg>
           </a>
         </div>
-
-        <div class="skills-block" id="skills">
-          <span class="skills-label" id="hobby">SKILLS & HOBBIES</span>
-          <div class="skills-list">
-            <span>✦ Learning</span>
-            <span>⌘ Technology</span>
-            <span>✎ Creativity</span>
-          </div>
-        </div>
-
-        <a class="button button-primary contact-cta" href="contact.html">
-          Contact Me <span>↗</span>
-        </a>
-      </div>
-
-      <div class="hero-art">
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-        <div class="portrait-card">
-          <div class="portrait-top"><span>TONMOY / PROFILE</span><span>01 — 01</span></div>
-          <div class="portrait-image-wrap">
-            <img class="profile-image" src="tonmoy-profile.webp" alt="Tonmoy's chosen Itachi anime profile picture">
-          </div>
-          <div class="portrait-bottom"><strong>TONMOY</strong><span>STUDENT • DREAMER • DOER</span></div>
-        </div>
-        <div class="floating-note note-top">✦ Keep learning</div>
-        <div class="floating-note note-bottom"><span class="mini-dot"></span> Building my future</div>
-        <div class="sparkle sparkle-one">✳</div>
-        <div class="sparkle sparkle-two">✧</div>
-      </div>
+</div><a class="button button-primary" href="contact.html">Contact Me <span>↗</span></a></div>
     </section>
+
   </main>
-  <script>
-    document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
-      toggle.addEventListener('click', () => {
-        const menu = toggle.closest('.nav-dropdown');
-        const opened = menu.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(opened));
-      });
-    });
-  </script>
-<nav class="bottom-nav" aria-label="Main navigation">
-  <a class="bottom-nav-item" href="index.html#home" aria-label="Home">
-    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
-    <span>HOME</span>
-  </a>
-  <a class="bottom-nav-item" href="index.html#skills" aria-label="Skill">
-    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
-    <span>SKILL</span>
-  </a>
-  <a class="bottom-nav-item" href="index.html#hobby" aria-label="Hobby">
-    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>
-    <span>HOBBY</span>
-  </a>
-  <div class="bottom-nav-dropdown">
-    <button class="bottom-nav-item thoughts-nav-button" type="button" aria-expanded="false" aria-label="Thoughts">
-      <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h7"/></svg></span>
-      <span>THOUGHTS</span>
-    </button>
-    <div class="bottom-thoughts-menu">
-      <a href="story.html">✧ &nbsp; STORY</a>
-      <a href="poem.html">✎ &nbsp; POEM</a>
-    </div>
-  </div>
-  <a class="bottom-nav-item" href="contact.html" aria-label="Contact Me">
-    <span class="bottom-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
-    <span>CONTACT ME</span>
-  </a>
-</nav>
 
-<script>
-document.querySelectorAll('.thoughts-nav-button').forEach(button => {
-  button.addEventListener('click', () => {
-    const dropdown = button.closest('.bottom-nav-dropdown');
-    const isOpen = dropdown.classList.toggle('open');
-    button.setAttribute('aria-expanded', String(isOpen));
-  });
-});
-document.addEventListener('click', event => {
-  document.querySelectorAll('.bottom-nav-dropdown.open').forEach(dropdown => {
-    if (!dropdown.contains(event.target)) {
-      dropdown.classList.remove('open');
-      dropdown.querySelector('button').setAttribute('aria-expanded', 'false');
-    }
-  });
-});
-</script>
 
+
+  <footer class="site-footer"><span>© <span id="year"></span> TONMOY</span><span>BUILT WITH CURIOSITY <b>✦</b></span><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
 </html>

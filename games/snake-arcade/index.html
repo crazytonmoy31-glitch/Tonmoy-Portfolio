@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>TONMOY Snake Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">▦</span><div><h1>TONMOY <span>SNAKE ARCADE</span></h1><p>Classic arcade • Neon edition</p></div></div>
+      <div class="status"><span class="dot"></span> READY TO PLAY</div>
+    </header>
+
+    <section class="hero">
+      <div class="intro"><span class="eyebrow">ARCADE / 001</span><h2>Eat. Grow.<br><em>Don't crash.</em></h2>
+        <p>Guide your snake, collect glowing food and beat your best score. Simple rules. One more try.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>SCORE</small><strong id="score">000</strong></div>
+        <div class="stat"><small>BEST</small><strong id="best">000</strong></div>
+        <div class="stat"><small>LEVEL</small><strong id="level">01</strong></div>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="game-card">
+        <div class="game-head"><span><b class="live-dot"></b> GAME FIELD</span><span id="stateLabel">PRESS START</span></div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="600" height="600" aria-label="Snake game board"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-box"><span class="mini-label">TONMOY ARCADE</span><h3 id="overlayTitle">Ready to play?</h3><p id="overlayText">Collect food, grow your snake, and avoid the walls and your own tail.</p><button id="startBtn" class="primary">▶ START GAME</button></div>
+          </div>
+        </div>
+        <div class="game-foot"><span>● <b>WASD</b> / ARROW KEYS</span><span>● <b>SPACE</b> pause</span><span>● <b>R</b> restart</span></div>
+        <div class="touch-pad" aria-label="Touch controls">
+          <button type="button" data-dir="up" aria-label="Move up">▲</button>
+          <div><button type="button" data-dir="left" aria-label="Move left">◀</button><button type="button" data-dir="down" aria-label="Move down">▼</button><button type="button" data-dir="right" aria-label="Move right">▶</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel"><div class="panel-title">HOW TO PLAY <span>?</span></div>
+          <p>Move around the board and eat the glowing food. Each bite adds to your score and makes the snake longer.</p>
+          <div class="key-grid"><kbd>↑</kbd><kbd>W</kbd><span>UP</span><kbd>←</kbd><kbd>A</kbd><span>LEFT</span><kbd>↓</kbd><kbd>S</kbd><span>DOWN</span><kbd>→</kbd><kbd>D</kbd><span>RIGHT</span></div>
+        </div>
+        <div class="panel"><div class="panel-title">GAME SETTINGS <span>⚙</span></div>
+          <label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+          <label class="check-row"><input id="wrapMode" type="checkbox"> Wrap through walls</label>
+          <button id="pauseBtn" class="secondary">Ⅱ PAUSE</button>
+          <button id="restartBtn" class="secondary">↻ RESTART</button>
+        </div>
+        <div class="panel tip"><span class="tip-icon">✦</span><div><b>ARCADE TIP</b><p>Plan your turns early. The longer you grow, the more space you need.</p></div></div>
+      </aside>
+    </section>
+
+
+    <section class="flags-section" aria-labelledby="flagsTitle">
+      <div class="flags-heading">
+        <div><span class="eyebrow">WORLD / 100</span><h2 id="flagsTitle">100 Countries <em>Flags</em></h2>
+          <p>Explore flags from 100 countries around the world.</p></div>
+        <label class="flag-search-wrap"><span class="sr-only">Search countries</span><input id="flagSearch" type="search" placeholder="Search a country..." autocomplete="off"></label>
+      </div>
+      <div class="flag-count" id="flagCount" aria-live="polite">100 countries</div>
+      <div class="flag-grid" id="flagGrid"></div>
+    </section>
+    <footer><span>TONMOY SNAKE ARCADE</span><span>BUILT FOR FUN <b>✦</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
